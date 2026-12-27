@@ -1,0 +1,44 @@
+= nRF24L01+ radio module
+
+Small 2.4 GHz radio module for short messages between microcontrollers.
+
+image::../images/nrf24l01-front.webp[nRF24L01+ module,600]
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+Read from the board:
+
+* PCB antenna, 8-pin header (2x4), 16 MHz crystal
+* The marking on the radio chip is not readable in the photo
+
+From datasheet excerpts and listings, not checked on the module:
+
+* Supply 1.9-3.6 V, inputs tolerate 5 V
+* Connected over SPI, plus `CE` and `CSN`
+* About 125 channels, data rates from 250 kbit/s to 2 Mbit/s
+
+== Good for
+
+* Wireless sensors that do not need Wi-Fi
+* The radio sockets on the xref:gboard.adoc[GBoard] and the xref:digix.adoc[DigiX]
+
+== Watch out
+
+* *Supply with 3.3 V only.* 5 V on the supply pin destroys it, even though the inputs tolerate 5 V.
+* It needs a second nRF24L01 to talk to. It is not Wi-Fi or Bluetooth.
+* Check pin 1 before plugging it in: the header fits both ways round. Pin 1 has the square outline.
+* If the connection is unreliable, add a 10 µF capacitor between supply and `GND`.
+
+== To check
+
+* Chip marking: is it the `+` version?
+* Whether pin 1 lines up with `GND` on the GBoard and DigiX sockets
+
+== Sources
+
+* https://cdn.sparkfun.com/assets/home_page_posts/2/6/7/3/nRF24L01P.pdf[nRF24L01+ datasheet]
+* https://learn.sparkfun.com/tutorials/nrf24l01-transceiver-hookup-guide/hardware-overview[SparkFun hookup guide]

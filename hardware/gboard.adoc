@@ -20,11 +20,11 @@ Read from the board:
 * 3.3 V regulator (AMS1117-3.3)
 * SIM socket on the back, memory card slot on the front
 * Microphone and headphone jacks
-* XBee socket, and an nRF24L01+ style socket: `GND`, `VDD33`, `CE`, `CSn`, `SCK`, `MO`, `MI`, `NC`
+* XBee socket, and an xref:nrf24l01.adoc[nRF24L01+] style socket: `GND`, `VDD33`, `CE`, `CSn`, `SCK`, `MO`, `MI`, `NC`
 * 7-pin serial header: `DTR`, `GND`, `Tx`, `Rx`, `VDD33`, `GND`, `NC`
 * 6-pin ISP header: `RST`, `GND`, `SCK`, `MO`, `MI`, `VDD`
 * Modem debug pads, not populated: `GND`, `4.2V`, `D-TXD`, `D-RXD`
-* `A0`-`A7` on 3-pin headers: `G`, `+`, `S`
+* `A0`-`A7` on 3-pin headers: `G`, `+`, `S`, for example for the xref:light-sensor-brick.adoc[light sensor brick]
 * Jumper blocks for D0-D3: `XR`/`XT`, probably XBee serial, and `SR`/`ST`, probably SIM900 serial. Two jumpers are fitted on `SR`/`ST`.
 * Buttons: `SIM900-Rst`, `SIM900-PWRKEY`, `Arduino-Rst`
 
@@ -52,7 +52,7 @@ From web listings and datasheet excerpts, not checked on the board:
 == To check
 
 * Logic voltage, probably 3.3 V: measure between `VDD` and `GND` on the ISP header
-* Whether the 7-pin serial header fits the xref:foca.adoc[Foca], and the direction of `Tx` and `Rx`
+* Whether the xref:foca.adoc[Foca] plugs straight into the first five pins of the serial header. By the labels `DTR`, `GND` and the supply line up, and `Tx`/`Rx` are crossed. Set the Foca to `3.3V` first.
 * Which of D0-D3 the two jumpers select
 * Modem: `AT`, `AT+CPIN?`, `AT+CSQ`, `AT+CREG?`
 

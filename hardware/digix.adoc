@@ -16,7 +16,7 @@ Read from the board:
 
 * Atmel ATSAM3X8E, board dated August 2013
 * Wi-Fi module with PCB antenna, `WiFi Enable` jumper fitted
-* Socket for an nRF24L01+ module, empty
+* Socket for an xref:nrf24l01.adoc[nRF24L01+] module, empty
 * microSD slot, micro-USB, barrel jack, audio jack
 * `ERASE` and `RESET` buttons
 

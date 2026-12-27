@@ -1,0 +1,47 @@
+= HiFiBerry DAC+ HW 2.6
+
+Sound card for the Raspberry Pi with RCA line output.
+
+image::../images/hifiberry-dac-plus-front.jpg[HiFiBerry DAC+ front,600]
+
+image::../images/hifiberry-dac-plus-back.jpg[HiFiBerry DAC+ back,600]
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+Read from the board:
+
+* PCM5122 DAC
+* RCA sockets: white left, red right. The same signal is on the unpopulated `L`, `GND`, `R` pads.
+* 40-pin socket for the Raspberry Pi
+* 2-pin header `P3`, labelled `5V`, `+` and `-`
+* Overlay printed on the back: `dtoverlay=hifiberry-dacplus`
+* Not populated: headphone jack and its amplifier, both clock oscillators (`X44`, `X48`)
+
+From documentation, not checked on the board:
+
+* Uses GPIO 18-21, so they are not available for anything else
+
+== Good for
+
+* Network music player or multi-room audio with a Raspberry Pi
+* Better sound than the Pi's own audio jack
+
+== Watch out
+
+* Line output only: it needs an amplifier or active speakers.
+* From kernel 6.1.77 the overlay is `hifiberry-dacplus-std`, not the one printed on the board.
+* The 40-pin socket does not fit the 26-pin header of the first Raspberry Pi models.
+
+== To check
+
+* Does the Pi list it with `aplay -l`?
+* Whether `P3` is a power input or output
+
+== Sources
+
+* https://www.hifiberry.com/?p=18658[HiFiBerry: overlay by kernel version]
+* https://hifiberry.com/?p=64904[HiFiBerry: GPIO usage]

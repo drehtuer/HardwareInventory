@@ -1,8 +1,10 @@
 = Light sensor brick
 
-"Electronic brick" with a photoresistor and an analog/digital switch, probably ITead IM120710017.
+"Electronic brick" with a photoresistor and an analog/digital switch, probably ITead IM120710017. Belongs to the xref:gboard.adoc[GBoard].
 
-image::../images/light-sensor-brick.jpg[Light sensor brick,600]
+image::../images/light-sensor-brick.jpg[Light sensor brick front,600]
+
+image::../images/light-sensor-brick-back.webp[Light sensor brick back,400]
 
 Quantity:: 1
 Stored:: ?
@@ -15,7 +17,7 @@ Read from the board:
 * Photoresistor, LM358 op-amp (8 pins, worn marking), three 10 kΩ resistors (`01C`)
 * Blue 1 kΩ trimmer (`3362`, `102`)
 * Switch: `A` analog, `D` digital
-* White socket and pin header, both labelled `-`, `+`, `S`
+* White socket and pin header, both labelled `-`, `+`, `S`. Same order as the `G`, `+`, `S` analog headers on the GBoard.
 
 == Good for
 
