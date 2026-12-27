@@ -1,0 +1,17 @@
+= Name and version
+
+What it is, in one sentence.
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+== Good for
+
+== Watch out
+
+== To check
+
+== Sources

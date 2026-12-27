@@ -1,0 +1,53 @@
+= HardwareInventory
+:icons: font
+
+Hardware that is lying around and could be used in a project. Look here before buying something.
+
+== Boards
+
+[cols="2,3,1,2",options="header"]
+|===
+| Item | Good for | Logic | Status
+
+| link:hardware/digix.adoc[Digistump DigiX v1.0]
+| Wi-Fi projects, data logging, anything too big for an ATmega
+| 3.3 V only
+| Untested
+
+| link:hardware/gboard.adoc[ITead GBoard v1.0]
+| SMS alerts and remote sensors without Wi-Fi, until 2G ends in 2028
+| Not measured yet
+| Untested
+|===
+
+== Sensors
+
+[cols="2,3,1,2",options="header"]
+|===
+| Item | Good for | Logic | Status
+
+| link:hardware/light-sensor-brick.adoc[Light sensor brick]
+| Brightness, day/night detection, "is the lamp on?"
+| 3.3 V or 5 V
+| Untested
+|===
+
+== Tools and adapters
+
+[cols="2,3,1,2",options="header"]
+|===
+| Item | Good for | Logic | Status
+
+| link:hardware/foca.adoc[ITead Foca v2.2]
+| Uploading sketches and serial consoles over USB
+| 3.3 V or 5 V, check the selector
+| Untested
+|===
+
+== Adding an item
+
+. Copy link:hardware/TEMPLATE.adoc[] to `hardware/<name>.adoc` and fill it in.
+. Add a row to the matching table above. Put what it is good for first: that is what gets searched for later.
+. Put photos in `images/`, without location data.
+
+Status is one of _Untested_, _Works_, _Broken_ or _In use: <project>_. Mark facts that were not checked on the item itself.

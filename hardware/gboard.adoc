@@ -1,0 +1,41 @@
+= ITead GBoard v1.0
+
+Arduino-compatible board with a GSM/GPRS modem.
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+From web listings and datasheet excerpts, not checked on the board:
+
+* ATmega328P
+* SIM900 modem, 2G only, 850/900/1800/1900 MHz
+* Modem PWRKEY on D6, RESET on D7, both active high
+* Sockets for an XBee and an nRF24L01+ module
+* Supply 6-20 V DC
+
+== Good for
+
+* SMS alerts and small amounts of data where there is no Wi-Fi
+* Not for anything that has to run beyond 2028
+
+== Watch out
+
+* 2G shutdown in Germany: Telekom end of June 2028, Vodafone end of September 2028, O2 second half of 2028.
+* Use a supply that can deliver peaks of about 2 A. USB alone may cause resets.
+* Connect the antenna before powering the modem.
+* Use a SIM that allows 2G, with its PIN disabled.
+* Do not count on HTTPS: the modem's TLS is outdated.
+
+== To check
+
+* Logic voltage: measure between VCC and GND
+* Upload header, probably for the xref:foca.adoc[Foca]
+* Modem: `AT`, `AT+CPIN?`, `AT+CSQ`, `AT+CREG?`
+
+== Sources
+
+* https://www.bundesnetzagentur.de/2gabschaltung[Bundesnetzagentur: 2G shutdown]
+* https://shop.boxtec.ch/pub/iteadstudio/DS_IM120411004_GBoard.pdf[GBoard datasheet] (offline in December 2026)

@@ -1,0 +1,35 @@
+= ITead Foca v2.2
+
+USB to UART converter with an XBee socket.
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+From listings and the v2.0 document, not checked on the board:
+
+* 3.3 V and 5 V operation
+* Socket and reset button for XBee modules
+
+== Good for
+
+* Uploading sketches to boards without USB serial, such as the xref:gboard.adoc[GBoard]
+* Serial console of routers and other devices
+* Configuring XBee modules
+
+== Watch out
+
+* Set the voltage to match the target before connecting it.
+* Cross TX and RX, connect GND, and use only one power source.
+
+== To check
+
+* Where the 3.3 V/5 V selector is, and what it switches
+* Header pin order
+
+== Sources
+
+* https://littlebirdelectronics.com.au/products/foca[Product page]
+* https://www.scribd.com/doc/211518509/Foca[Foca v2.0 document]

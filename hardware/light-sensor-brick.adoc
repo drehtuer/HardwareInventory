@@ -1,0 +1,38 @@
+= Light sensor brick
+
+"Electronic brick" with a photoresistor and an analog/digital switch, probably ITead IM120710017.
+
+image::../images/light-sensor-brick.jpg[Light sensor brick,600]
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+Read from the board:
+
+* Photoresistor, LM358 op-amp (8 pins, worn marking), three 10 kΩ resistors (`01C`)
+* Blue 1 kΩ trimmer (`3362`, `102`)
+* Switch: `A` analog, `D` digital
+* White socket and pin header, both labelled `-`, `+`, `S`
+
+== Good for
+
+* Measuring brightness, detecting day and night
+* Detecting whether a lamp or status LED is on
+
+== Watch out
+
+* Works at 3.3 V and 5 V, but the output stops about 1.5 V below the supply. Expect a maximum `analogRead` of about 700 at 5 V, or 550 at 3.3 V.
+* In `D` at 3.3 V the high level may be too low for `digitalRead`. Use `A` and compare in code.
+* At 5 V the output can reach about 3.5 V. Run it at 3.3 V with the xref:digix.adoc[DigiX].
+
+== To check
+
+* Readings when covered and in bright light
+* What the trimmer does, probably the threshold in `D`
+
+== Sources
+
+* https://rlx.sk/en/breakout-boards-accessories-cables/1621-light-sensor-brick-itead-im120710017.html[Listing of the ITead brick]
