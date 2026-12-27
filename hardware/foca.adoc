@@ -2,16 +2,23 @@
 
 USB to UART converter with an XBee socket.
 
+image::../images/foca-front.jpg[Foca front,400]
+
+image::../images/foca-back.jpg[Foca back,400]
+
 Quantity:: 1
 Stored:: ?
 Status:: Untested
 
 == Facts
 
-From listings and the v2.0 document, not checked on the board:
+Read from the board:
 
-* 3.3 V and 5 V operation
-* Socket and reset button for XBee modules
+* Mini-USB socket
+* Switch between `5V` and `3.3V`, on the front next to the LEDs. Set to `5V` in the photo.
+* 5-pin header: `VCCIO`, `TXD`, `RXD`, `GND`, `DTR`. The last three are partly covered by a sticker.
+* 6 unpopulated pads: `CTS`, `DSR`, `RI`, `VCCIO`, `DCD`, `GND`
+* XBee socket, reset button, LEDs for power, TX and RX
 
 == Good for
 
@@ -21,13 +28,13 @@ From listings and the v2.0 document, not checked on the board:
 
 == Watch out
 
-* Set the voltage to match the target before connecting it.
+* Set the voltage to match the target before connecting it. For the GBoard and an XBee use `3.3V`.
 * Cross TX and RX, connect GND, and use only one power source.
 
 == To check
 
-* Where the 3.3 V/5 V selector is, and what it switches
-* Header pin order
+* Voltage on `VCCIO` in both switch positions
+* Whether the switch also changes the level of `TXD`
 
 == Sources
 

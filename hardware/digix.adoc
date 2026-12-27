@@ -2,17 +2,29 @@
 
 Arduino Due compatible board with Wi-Fi.
 
+image::../images/digix-front.webp[DigiX front,600]
+
+image::../images/digix-back.webp[DigiX back,600]
+
 Quantity:: 1
 Stored:: ?
 Status:: Untested
 
 == Facts
 
+Read from the board:
+
+* Atmel ATSAM3X8E, board dated August 2013
+* Wi-Fi module with PCB antenna, `WiFi Enable` jumper fitted
+* Socket for an xref:nrf24l01.adoc[nRF24L01+] module, empty
+* microSD slot, micro-USB, barrel jack, audio jack
+* `ERASE` and `RESET` buttons
+
 From web listings, not checked on the board:
 
-* Atmel AT91SAM3X8E, ARM Cortex-M3 at 84 MHz, 96 KB SRAM, 512 KB flash
-* Wi-Fi b/g/n, mesh networking with an nRF24L01+ module
-* microSD slot, real-time clock, EEPROM
+* ARM Cortex-M3 at 84 MHz, 96 KB SRAM, 512 KB flash
+* Wi-Fi b/g/n, mesh networking once an nRF24L01+ module is added
+* Real-time clock, EEPROM
 * PlatformIO board ID: `digix`
 
 == Good for
@@ -24,11 +36,11 @@ From web listings, not checked on the board:
 == Watch out
 
 * *3.3 V only.* 5 V on an I/O pin can damage the board.
+* `ERASE` wipes the sketch from flash. Do not confuse it with `RESET`.
 * The Wi-Fi module is from about 2013. It may not connect to a WPA3-only network.
 
 == To check
 
-* Is the nRF24L01+ module fitted?
 * Does a blink sketch upload?
 * Does it join the current Wi-Fi?
 

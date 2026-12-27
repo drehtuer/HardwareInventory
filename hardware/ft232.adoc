@@ -1,0 +1,46 @@
+= FT232 USB UART board
+
+USB-C to serial adapter, probably the Waveshare FT232 USB UART Board (Type C).
+
+image::../images/ft232.webp[FT232 board,600]
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+Read from the board:
+
+* FTDI chip, USB-C socket
+* 6-pin header: `VCCIO`, `GND`, `TXD` (output), `RXD` (input), `RTS#`, `CTS#`
+* Voltage jumper `5V` / `VCCIO` / `3V3`. Appears to be set to `3V3`.
+* LEDs for power, TXD and RXD
+* Two rows of 5 unpopulated pads
+
+From documentation of the Waveshare board, not checked on this one:
+
+* The chip is an FT232RL
+* With the jumper removed, the connected board supplies `VCCIO`, 3.3 V to 5 V
+
+== Good for
+
+* Serial consoles and uploading sketches
+* Use it instead of the xref:foca.adoc[Foca] when USB-C or `RTS`/`CTS` is needed
+
+== Watch out
+
+* Set the jumper to match the target before connecting it.
+* Cross TX and RX, connect `GND`, and use only one power source.
+* TTL level only: do not connect it to a real RS-232 port.
+* The header has no `DTR`, so Arduino boards do not reset by themselves for an upload. Use the Foca for the xref:gboard.adoc[GBoard].
+
+== To check
+
+* Voltage on `VCCIO` in both jumper positions
+* Whether `DTR` is on one of the unpopulated pads
+
+== Sources
+
+* https://www.waveshare.com/wiki/FT232_USB_UART_Board_(Type_C)[Waveshare wiki]
+* https://thepihut.com/products/ft232-usb-uart-board-usb-c[The Pi Hut listing]

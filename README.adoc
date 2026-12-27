@@ -14,9 +14,19 @@ Hardware that is lying around and could be used in a project. Look here before b
 | 3.3 V only
 | Untested
 
+| link:hardware/esp32-c6.adoc[ESP32-C6 development board]
+| New Wi-Fi projects, Bluetooth LE, Zigbee and Thread, Home Assistant
+| 3.3 V only
+| Untested
+
 | link:hardware/gboard.adoc[ITead GBoard v1.0]
 | SMS alerts and remote sensors without Wi-Fi, until 2G ends in 2028
-| Not measured yet
+| Probably 3.3 V, not measured
+| Untested
+
+| link:hardware/mimxrt1010-evk.adoc[NXP MIMXRT1010-EVK]
+| Fast signal processing, audio experiments, learning Zephyr with a debugger
+| Probably 3.3 V, not checked
 | Untested
 |===
 
@@ -32,6 +42,23 @@ Hardware that is lying around and could be used in a project. Look here before b
 | Untested
 |===
 
+== Radio and audio modules
+
+[cols="2,3,1,2",options="header"]
+|===
+| Item | Good for | Logic | Status
+
+| link:hardware/nrf24l01.adoc[nRF24L01+ radio module]
+| Wireless sensors without Wi-Fi, needs a second module
+| 3.3 V supply, 5 V tolerant inputs
+| Untested
+
+| link:hardware/hifiberry-dac-plus.adoc[HiFiBerry DAC+ HW 2.6]
+| Music player with a Raspberry Pi, line output
+| Plugs onto a Raspberry Pi
+| Untested
+|===
+
 == Tools and adapters
 
 [cols="2,3,1,2",options="header"]
@@ -41,6 +68,11 @@ Hardware that is lying around and could be used in a project. Look here before b
 | link:hardware/foca.adoc[ITead Foca v2.2]
 | Uploading sketches and serial consoles over USB
 | 3.3 V or 5 V, check the selector
+| Untested
+
+| link:hardware/ft232.adoc[FT232 USB UART board]
+| Serial consoles over USB-C
+| 3.3 V or 5 V, check the jumper
 | Untested
 |===
 

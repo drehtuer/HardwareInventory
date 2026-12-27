@@ -1,0 +1,49 @@
+= ESP32-C6 development board
+
+Wi-Fi 6, Bluetooth LE and Zigbee/Thread board, probably the Waveshare ESP32-C6-DEV-KIT-N8.
+
+image::../images/esp32-c6.jpg[ESP32-C6 board,600]
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+Read from the board:
+
+* ESP32-C6-WROOM-1 module, marked `MCN8`
+* One USB-C socket behind a USB hub chip (CH334)
+* RGB LED labelled `IO8`, power LED, `BOOT` and `RESET` buttons
+* No pin headers soldered on
+* Left pins: `3V3`, `RST`, `4`, `5`, `6`, `7`, `0`, `1`, `8`, `10`, `11`, `2`, `3`, `5V`, `G`, `NC`
+* Right pins: `G`, `TX`, `RX`, `15`, `23`, `22`, `21`, `20`, `19`, `18`, `9`, `G`, `13`, `12`, `G`, `NC`
+
+From documentation of the Waveshare board, not checked on this one:
+
+* RISC-V processor at 160 MHz, 8 MB flash
+* The USB-C socket carries both USB and UART
+* Same pinout as the Espressif ESP32-C6-DevKitC-1
+
+== Good for
+
+* Sensors and switches for Home Assistant, for example with ESPHome
+* Zigbee or Thread devices
+* The first choice for new Wi-Fi projects, ahead of the xref:digix.adoc[DigiX]
+
+== Watch out
+
+* *3.3 V logic.* Do not connect 5 V signals to the pins.
+* Solder pin headers on before using it on a breadboard.
+* 2.4 GHz Wi-Fi only.
+* `IO8` drives the RGB LED, and `9` is probably the `BOOT` button. Avoid both for other things.
+
+== To check
+
+* Manufacturer: is there a name on the back?
+* Does a blink sketch upload?
+
+== Sources
+
+* https://docs.waveshare.com/ESP32-C6-DEV-KIT-N8[Waveshare: ESP32-C6-DEV-KIT-N8]
+* https://waveshare.com/esp32-c6-dev-kit-n8.htm[Waveshare product page]

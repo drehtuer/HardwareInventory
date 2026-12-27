@@ -2,19 +2,37 @@
 
 Arduino-compatible board with a GSM/GPRS modem.
 
+image::../images/gboard-front.webp[GBoard front,600]
+
+image::../images/gboard-back.webp[GBoard back,600]
+
 Quantity:: 1
 Stored:: ?
 Status:: Untested
 
 == Facts
 
-From web listings and datasheet excerpts, not checked on the board:
+Read from the board:
 
 * ATmega328P
-* SIM900 modem, 2G only, 850/900/1800/1900 MHz
+* SIM900 modem (`S2-1040S-Z092Z`), SMA antenna connector and a small U.FL-type one
+* Barrel jack labelled `DC 7~23V`
+* 3.3 V regulator (AMS1117-3.3)
+* SIM socket on the back, memory card slot on the front
+* Microphone and headphone jacks
+* XBee socket, and an xref:nrf24l01.adoc[nRF24L01+] style socket: `GND`, `VDD33`, `CE`, `CSn`, `SCK`, `MO`, `MI`, `NC`
+* 7-pin serial header: `DTR`, `GND`, `Tx`, `Rx`, `VDD33`, `GND`, `NC`
+* 6-pin ISP header: `RST`, `GND`, `SCK`, `MO`, `MI`, `VDD`
+* Modem debug pads, not populated: `GND`, `4.2V`, `D-TXD`, `D-RXD`
+* `A0`-`A7` on 3-pin headers: `G`, `+`, `S`, for example for the xref:light-sensor-brick.adoc[light sensor brick]
+* Jumper blocks for D0-D3: `XR`/`XT`, probably XBee serial, and `SR`/`ST`, probably SIM900 serial. Two jumpers are fitted on `SR`/`ST`.
+* Buttons: `SIM900-Rst`, `SIM900-PWRKEY`, `Arduino-Rst`
+
+From web listings and datasheet excerpts, not checked on the board:
+
+* Modem is 2G only, 850/900/1800/1900 MHz
 * Modem PWRKEY on D6, RESET on D7, both active high
-* Sockets for an XBee and an nRF24L01+ module
-* Supply 6-20 V DC
+* Supply 6-20 V DC, which differs from the label on the board
 
 == Good for
 
@@ -24,6 +42,8 @@ From web listings and datasheet excerpts, not checked on the board:
 == Watch out
 
 * 2G shutdown in Germany: Telekom end of June 2028, Vodafone end of September 2028, O2 second half of 2028.
+* Stay within 7-20 V, where the label and the listings agree.
+* Assume 3.3 V logic until measured: do not connect 5 V signals.
 * Use a supply that can deliver peaks of about 2 A. USB alone may cause resets.
 * Connect the antenna before powering the modem.
 * Use a SIM that allows 2G, with its PIN disabled.
@@ -31,8 +51,9 @@ From web listings and datasheet excerpts, not checked on the board:
 
 == To check
 
-* Logic voltage: measure between VCC and GND
-* Upload header, probably for the xref:foca.adoc[Foca]
+* Logic voltage, probably 3.3 V: measure between `VDD` and `GND` on the ISP header
+* Whether the xref:foca.adoc[Foca] plugs straight into the first five pins of the serial header. By the labels `DTR`, `GND` and the supply line up, and `Tx`/`Rx` are crossed. Set the Foca to `3.3V` first.
+* Which of D0-D3 the two jumpers select
 * Modem: `AT`, `AT+CPIN?`, `AT+CSQ`, `AT+CREG?`
 
 == Sources

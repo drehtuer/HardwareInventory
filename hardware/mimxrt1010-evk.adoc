@@ -1,0 +1,53 @@
+= NXP MIMXRT1010-EVK
+
+Evaluation board for the i.MX RT1010, a fast Cortex-M7 microcontroller, with a debugger on board.
+
+image::../images/mimxrt1010-evk-front.webp[MIMXRT1010-EVK front,600]
+
+image::../images/mimxrt1010-evk-back.webp[MIMXRT1010-EVK back,600]
+
+Quantity:: 1
+Stored:: ?
+Status:: Untested
+
+== Facts
+
+Read from the board:
+
+* MIMXRT1011 microcontroller, labels `700-45852 Rev.A` and `SCH-45852 Rev.C`
+* On-board debug probe with an LPC4322
+* Two micro-USB sockets, `J9` and `J41`
+* Arduino-style headers, audio jack, microphone, audio codec
+* Boot switch `SW8`: `0001` serial downloader, `0010` boot from flash. Set to `0010`.
+* Not populated: `J52` and `J53` with their transformers `T1` and `T2`, sensor `U26`
+
+From documentation, not checked on the board:
+
+* ARM Cortex-M7 at 500 MHz, 16 MB QSPI flash (AT25SF128A)
+* Supported by MCUXpresso and Zephyr, Zephyr board ID: `mimxrt1010_evk`
+* The debug probe can run CMSIS-DAP or J-Link firmware
+* `J55` is the 10-pin JTAG/SWD header for an external probe
+
+== Good for
+
+* Fast signal processing and audio experiments
+* Learning Zephyr or bare-metal ARM with a real debugger
+
+== Watch out
+
+* No Wi-Fi or Bluetooth.
+* Assume 3.3 V logic until checked: do not connect 5 V signals.
+* `J41` is the debug USB. To power the board from `J9`, move the `J1` jumper to pins 3-4.
+* With J-Link firmware the debug USB does not power the board.
+
+== To check
+
+* Logic voltage of the Arduino headers
+* RAM size: Zephyr lists 64 KB, which may not be all of it
+* Does the debug probe show up over USB?
+
+== Sources
+
+* https://docs.zephyrproject.org/latest/boards/nxp/mimxrt1010_evk/doc/index.html[Zephyr: MIMXRT1010-EVK]
+* https://nxp.com/MIMXRT1010-EVK[NXP product page]
+* https://learn.adafruit.com/installing-the-uf2-bootloader-on-nxp-imx-rt10xx-microcontrollers/enter-rt-rom-bootloader[Adafruit: USB sockets and power jumper]
