@@ -1,0 +1,29 @@
+---
+# Managed by ansible-github (claude_review). Changes made here are
+# overwritten by the next playbook run; change the template in
+# roles/github_repo/templates/ instead.
+name: Claude review
+
+# The review itself is .github/workflows/shared-claude-review.yml in
+# drehtuer/ansible-github.
+"on":
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+    branches: ["main"]
+
+permissions: {}
+
+jobs:
+  claude-review:
+    # The most the shared workflow may use. Only its job that posts the
+    # result writes.
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    # The branch on purpose, not a commit: a change reaches every repository
+    # without a pull request in each.
+    # yamllint disable-line rule:line-length
+    uses: drehtuer/ansible-github/.github/workflows/shared-claude-review.yml@main # zizmor: ignore[unpinned-uses]
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
