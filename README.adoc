@@ -16,7 +16,7 @@ Hardware that is lying around and could be used in a project. Look here before b
 
 | link:hardware/gboard.adoc[ITead GBoard v1.0]
 | SMS alerts and remote sensors without Wi-Fi, until 2G ends in 2028
-| Not measured yet
+| Probably 3.3 V, not measured
 | Untested
 |===
 
